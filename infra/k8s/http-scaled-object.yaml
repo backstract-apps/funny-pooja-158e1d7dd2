@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: funny-pooja-158e1d7dd2-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-f8ed6d-coll-3642347ad22c4a5bb6f1732481e5edc3/ # e.g. /infallible-naveen-... funny-pooja-158e1d7dd2/
+  scaleTargetRef:
+    name: funny-pooja-158e1d7dd2-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: funny-pooja-158e1d7dd2-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
